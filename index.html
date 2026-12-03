@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ivan · Spartiates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ivan, partenaire indépendant JIFU, équipe Spartiates. Réserve un appel gratuit de 40 minutes pour découvrir l'opportunité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&family=Barlow+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout : une phalange — colonne centrale étroite, sections séparées par une frise grecque en bronze. Thème unique sombre, choisi volontairement. */
+:root{
+  --bg:#0d0c0a;
+  --surface:#16140f;
+  --surface-2:#1d1a14;
+  --line:#2e281d;
+  --fg:#ece6d8;
+  --muted:#a69d8a;
+  --bronze:#c08a4a;
+  --gold:#e0b871;
+  --on-gold:#17120a;
+  --red:#a8161c;
+  --red-hi:#d23a33;
+  --red-deep:#3a0b0c;
+  --on-red:#f7ece0;
+  --f-display:"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+/* Apparitions au défilement : dans les deux sens */
+.js-reveal .rv{transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.js-reveal .rv.below{opacity:0;transform:translateY(46px)}
+.js-reveal .rv.above{opacity:0;transform:translateY(-46px)}
+.js-reveal .meander.rv{transform-origin:center}
+.js-reveal .meander.rv.below,.js-reveal .meander.rv.above{opacity:0;transform:scaleX(.15)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:720px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5.4vw,3.9rem);letter-spacing:.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+h3{font-size:1.15rem;font-weight:500;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-label);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.85rem;color:var(--bronze)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:1rem}
+section{padding-block:clamp(56px,9vw,104px)}
+
+/* Frise grecque (méandre) */
+.meander{height:18px;background-repeat:repeat-x;background-position:center;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 16H10V2H26V12H16V7H21' fill='none' stroke='%23b3201f' stroke-width='1.6'/%3E%3Cpath d='M26 16H36' fill='none' stroke='%23b3201f' stroke-width='1.6'/%3E%3C/svg%3E")}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:2px;font-family:var(--f-label);font-weight:600;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--gold);transition:background .2s,color .2s,transform .2s}
+.btn-primary{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.btn-primary:hover{background:var(--red-hi);border-color:var(--red-hi);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--gold)}
+.btn-ghost:hover{background:rgba(224,184,113,.08)}
+.reassure{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--f-label);letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;color:var(--muted)}
+.reassure span::before{content:"◆";color:var(--bronze);margin-right:.45rem;font-size:.7em;vertical-align:.15em}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(13,12,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:700;letter-spacing:.14em;font-size:1rem;color:var(--fg);text-decoration:none}
+.brand b{color:var(--red-hi);font-weight:700}
+.brand svg{width:30px;height:30px;flex:none}
+.top .btn{min-height:42px;padding:0 1.1rem;font-size:.95rem}
+
+/* Placeholder visuels */
+.ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:
+  repeating-linear-gradient(135deg,transparent 0 14px,rgba(192,138,74,.06) 14px 15px),var(--surface);border:1px dashed var(--bronze);color:var(--bronze);font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;padding:1rem;max-width:100%}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse 70% 90% at 85% 40%,rgba(168,22,28,.28),transparent 70%),linear-gradient(180deg,var(--bg),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-text{min-width:0;display:flex;flex-direction:column;gap:1.4rem}
+.hero h1 em{font-style:normal;color:var(--red-hi)}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.hero .lead strong{color:var(--fg);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.portrait{aspect-ratio:4/5;width:100%}
+.portrait-frame{position:relative;padding:12px;border:1px solid var(--bronze);box-shadow:-10px 10px 0 var(--red)}
+.portrait-frame::after{content:"ΣΠΑΡΤΗ";position:absolute;bottom:-12px;right:18px;background:var(--bg);padding:0 .6rem;font-family:var(--f-display);color:var(--red-hi);letter-spacing:.3em;font-size:.8rem}
+
+/* Pour qui */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.split > div{background:var(--surface);padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:1rem;min-width:0}
+.split ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8rem}
+.split li{padding-left:1.8rem;position:relative}
+.yes li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.no li::before{content:"✕";position:absolute;left:0;color:var(--muted)}
+.no{color:var(--muted)}
+
+/* Freins */
+.fears{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,28px)}
+.fear{border-top:2px solid var(--red);padding-top:1.2rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.fear q{font-family:var(--f-display);font-size:1.2rem;color:var(--fg);quotes:"« " " »"}
+
+/* Histoire */
+.story{display:grid;grid-template-columns:180px 1fr;gap:0 2rem}
+.story dt{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.14em;color:var(--bronze);padding-top:1.6rem;border-top:1px solid var(--line)}
+.story dd{margin:0;padding-block:1.6rem;border-top:1px solid var(--line);min-width:0}
+.story dd strong{color:var(--gold);font-weight:500}
+
+/* Piliers */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,3vw,24px)}
+.pillar{background:var(--surface);border:1px solid var(--line);padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;gap:1rem;min-width:0}
+.pillar{border-top:3px solid var(--red)}
+.pillar .roman{font-family:var(--f-display);color:var(--red-hi);font-size:1.6rem;line-height:1}
+.pillar ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5rem;color:var(--muted)}
+.pillar li{padding-left:1.2rem;position:relative}
+.pillar li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--bronze);transform:rotate(45deg)}
+
+/* Différence */
+.shield{border:1px solid var(--red);padding:clamp(28px,5vw,56px);text-align:center;display:flex;flex-direction:column;gap:1.2rem;align-items:center;background:radial-gradient(ellipse at top,rgba(168,22,28,.35),transparent 70%),var(--red-deep)}
+.shield .emblem{width:84px;height:84px}
+.motto{font-family:var(--f-display);color:var(--gold);letter-spacing:.08em;font-size:1.05rem}
+.motto small{display:block;font-family:var(--f-label);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-top:.3rem}
+.blood{background:linear-gradient(180deg,var(--red-deep),var(--surface))}
+.shield h2{max-width:20ch}
+.shield p{max-width:58ch}
+
+/* Valeurs */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.value{background:var(--bg);padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.value h3{font-size:1.4rem;color:var(--gold);font-weight:700}
+
+/* Appel */
+.call{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:start}
+.call > div{min-width:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2rem;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:1rem;counter-increment:s}
+.steps li::before{content:counter(s,upper-roman);font-family:var(--f-display);color:var(--red-hi);font-size:1.3rem;border:1px solid var(--line);height:44px;display:flex;align-items:center;justify-content:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.6rem}
+.facts div{background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.2rem}
+.facts b{font-family:var(--f-display);font-size:1.2rem;color:var(--fg)}
+.facts span{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--muted)}
+.takeaway{background:var(--surface);border:1px solid var(--line);padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;gap:1rem}
+.takeaway ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
+
+/* Preuves */
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,24px)}
+.testi{border:1px solid var(--line);background:var(--surface);padding:1.5rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.testi .who{display:flex;gap:.9rem;align-items:center}
+.testi .avatar{width:56px;height:56px;border-radius:50%;flex:none;padding:0;font-size:.6rem;letter-spacing:.06em}
+.testi blockquote{margin:0;color:var(--muted);font-style:italic}
+.testi .name{font-family:var(--f-display);font-weight:700}
+.testi .role{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--bronze)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(28px,5vw,48px)}
+.gallery .ph{aspect-ratio:4/3;width:100%}
+.gallery .ph.tall{grid-row:span 2;aspect-ratio:auto}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.3rem 2.4rem 1.3rem 0;position:relative;font-weight:700;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:1.05rem;font-family:var(--f-display);color:var(--gold);font-size:1.5rem;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:1.4rem;color:var(--muted);max-width:65ch}
+
+/* Réservation */
+.book{border:1px solid var(--red);border-top:4px solid var(--red);background:var(--surface);padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,40px)}
+.cal{width:100%;height:720px;border:1px solid var(--line);background:var(--bg);display:block}
+.cal-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+@media (max-width:640px){.cal{height:980px}}
+.book > div{min-width:0;display:flex;flex-direction:column;gap:1.2rem}
+form{display:flex;flex-direction:column;gap:1rem}
+label{display:flex;flex-direction:column;gap:.4rem;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--muted)}
+input,select,textarea{font:inherit;font-family:var(--f-body);font-size:1rem;text-transform:none;letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:.8rem .9rem;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+textarea{min-height:96px;resize:vertical}
+.form-note{font-size:.85rem;color:var(--muted)}
+.next{border:1px solid var(--gold);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem}
+
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;flex-direction:column;gap:.8rem}
+footer strong{color:var(--fg);font-weight:500}
+
+/* Responsive */
+@media (max-width:860px){
+  .hero .wrap,.call,.book{grid-template-columns:1fr}
+  .hero .portrait-frame{max-width:420px}
+  .testis,.fears{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .split,.pillars,.values{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr}
+  .story dt{padding-top:1.4rem}
+  .story dd{border-top:0;padding-top:.4rem}
+  .top .btn{display:none}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .gallery .ph.tall{grid-row:auto;aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#8e1218" stroke="#c08a4a" stroke-width="6"/><path d="M50 24 L30 76 M50 24 L70 76" stroke="#e0b871" stroke-width="8" stroke-linecap="round" fill="none"/></svg>IVAN · <b>SPARTIATES</b></a>
+    <a class="btn btn-primary" href="#reserver">Réserver mon appel</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">Partenaire indépendant JIFU · Équipe Spartiates</p>
+        <h1>Tu sais où tu veux aller. <em>Il te manque le chemin.</em></h1>
+        <p class="lead">Je m'appelle Ivan. Il y a un an, j'étais étudiant, <strong>sans aucune expérience en entrepreneuriat</strong>. Aujourd'hui je développe mon activité avec JIFU : trading, création de contenu, voyage, bien-être. Prends 40 minutes pour voir si c'est fait pour toi.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#reserver">Réserver mon appel gratuit</a>
+          <a class="btn btn-ghost" href="#offre">Voir ce que propose JIFU</a>
+        </div>
+        <div class="reassure"><span>Gratuit</span><span>Sans engagement</span><span>Visio ou présentiel</span></div>
+      </div>
+      <div class="portrait-frame">
+        <div class="ph portrait">Photo principale d'Ivan<br>(portfolio · format portrait)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="meander" aria-hidden="true"></div>
+
+  <!-- POUR QUI -->
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <div class="stack narrow">
+        <p class="eyebrow">Avant d'aller plus loin</p>
+        <h2>Cette page n'est pas pour tout le monde.</h2>
+      </div>
+      <div class="split">
+        <div class="yes">
+          <h3>C'est pour toi si…</h3>
+          <ul>
+            <li>Tu as 18 ans ou plus, peu importe ce que tu fais aujourd'hui.</li>
+            <li>Tu sais ce que tu veux et tu as un rêve précis.</li>
+            <li>Tu es prêt à travailler pour l'atteindre, avec régularité.</li>
+            <li>Tu veux apprendre : trading, contenu, vente, mindset.</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Ce n'est pas pour toi si…</h3>
+          <ul>
+            <li>Tu cherches de l'argent rapide sans effort.</li>
+            <li>Tu attends qu'on fasse le travail à ta place.</li>
+            <li>Tu n'es pas prêt à sortir de ta zone de confort.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREINS -->
+  <section class="blood">
+    <div class="wrap stack" style="gap:2.4rem">
+      <div class="stack narrow">
+        <p class="eyebrow">Ce qui te retient</p>
+        <h2>Ce qui te bloque, je l'ai vécu aussi.</h2>
+      </div>
+      <div class="fears">
+        <div class="fear">
+          <q>J'ai pas les moyens de me lancer.</q>
+          <p class="muted">Le manque d'argent fait peur, c'est normal. On regarde ensemble ce que ça demande vraiment, chiffres réels sur la table, sans te pousser.</p>
+        </div>
+        <div class="fear">
+          <q>Mon entourage dit que c'est une arnaque.</q>
+          <p class="muted">Ton entourage veut te protéger. Le mieux reste de te faire ton propre avis, sur des faits. Tu peux même venir accompagné à l'appel.</p>
+        </div>
+        <div class="fear">
+          <q>Et si j'échoue ?</q>
+          <p class="muted">Je partais de zéro aussi. Tu n'avances pas seul : quand tu bloques, on reprend les points ensemble en appel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section id="histoire">
+    <div class="wrap narrow stack" style="gap:2rem">
+      <div class="stack">
+        <p class="eyebrow">Mon parcours</p>
+        <h2>Je ne suis pas né entrepreneur.</h2>
+      </div>
+      <dl class="story">
+        <dt>Avant</dt>
+        <dd>J'étais étudiant. <strong>Zéro passé dans l'entrepreneuriat</strong>, du sport sans reconnaissance, aucune idée de comment créer quelque chose à moi.</dd>
+        <dt>Le déclic</dt>
+        <dd>On m'a invité à une présentation dans une salle de ma ville. Je n'y connaissais rien. Je me suis dit <strong>« pourquoi pas »</strong>, et j'y ai vu un avenir.</dd>
+        <dt>Aujourd'hui</dt>
+        <dd>Un an chez JIFU. Formé au trading au sein de l'académie Sparta. J'ai développé des <strong>compétences en trading et en création de contenu UGC</strong>, un mindset plus solide et un mode de vie plus sain.</dd>
+        <dt>Maintenant</dt>
+        <dd>Je construis mon équipe et je cherche <strong>les premiers</strong> qui veulent avancer avec moi. Si tu rejoins maintenant, tu ne seras pas un numéro parmi des centaines.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="meander" aria-hidden="true"></div>
+
+  <!-- OFFRE -->
+  <section id="offre">
+    <div class="wrap stack" style="gap:2.4rem">
+      <div class="stack narrow">
+        <p class="eyebrow">L'opportunité JIFU</p>
+        <h2>Quatre piliers. Une seule plateforme.</h2>
+        <p class="muted">Tout ce que tu découvres pendant l'appel, regroupé en quatre blocs.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <span class="roman">I</span>
+          <h3>Apprendre à trader</h3>
+          <ul>
+            <li>Formation trading, du débutant à l'avancé</li>
+            <li>Sessions de trading en direct</li>
+            <li>Signaux et alertes</li>
+            <li>Outils : indicateurs, applications</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="roman">II</span>
+          <h3>Créer du contenu et développer son business</h3>
+          <ul>
+            <li>Formation création de contenu UGC</li>
+            <li>Formation à la vente et au recrutement</li>
+            <li>Plan de rémunération sur ton réseau</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="roman">III</span>
+          <h3>Vivre mieux</h3>
+          <ul>
+            <li>Voyage : avantages et réductions</li>
+            <li>Santé : une gamme de produits bien-être</li>
+            <li>Développement personnel et mindset</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <span class="roman">IV</span>
+          <h3>Ne jamais avancer seul</h3>
+          <ul>
+            <li>Mentorat et accompagnement</li>
+            <li>Communauté Spartiates</li>
+            <li>Événements, séminaires et voyages en groupe</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENCE -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="shield">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#8e1218" stroke="#c08a4a" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="none" stroke="#c08a4a" stroke-width="1.2" opacity=".6"/><path d="M50 24 L30 76 M50 24 L70 76" stroke="#e0b871" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+        <p class="eyebrow">Ce qui change avec moi</p>
+        <h2>Personne ne reste bloqué.</h2>
+        <p class="muted">Tu es perdu, tu ne sais plus par où commencer ? Je te redirige vers la bonne ressource, ou on reprend directement les points nécessaires ensemble, en appel. Tu n'es pas seul face à une plateforme.</p>
+        <p class="motto">« Avec ton bouclier, ou dessus. »<small>Devise spartiate · Dans la phalange, chacun protège celui d'à côté</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEURS -->
+  <section style="padding-top:0">
+    <div class="wrap stack" style="gap:2rem">
+      <div class="stack narrow">
+        <p class="eyebrow">Le code spartiate</p>
+        <h2>Trois valeurs. Non négociables.</h2>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Discipline</h3><p class="muted">La motivation va et vient. La régularité construit.</p></div>
+        <div class="value"><h3>Progression</h3><p class="muted">L'envie de s'améliorer chaque jour, en trading comme dans la vie.</p></div>
+        <div class="value"><h3>Liberté</h3><p class="muted">Travailler d'où tu veux. C'est le but de tout le reste.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="meander" aria-hidden="true"></div>
+
+  <!-- L'APPEL -->
+  <section>
+    <div class="wrap call">
+      <div class="stack" style="gap:1.6rem">
+        <p class="eyebrow">Le rendez-vous</p>
+        <h2>Ce qui se passe pendant l'appel.</h2>
+        <ol class="steps">
+          <li><div><h3>On fait connaissance</h3><p class="muted">Ton parcours, ton objectif, ce qui te bloque aujourd'hui.</p></div></li>
+          <li><div><h3>Je te présente JIFU</h3><p class="muted">Comment ça fonctionne vraiment, sans filtre.</p></div></li>
+          <li><div><h3>Tu poses toutes tes questions</h3><p class="muted">Même « est-ce que c'est une arnaque ? ». Surtout celle-là.</p></div></li>
+        </ol>
+        <div class="facts">
+          <div><b>≈ 40 min</b><span>Durée</span></div>
+          <div><b>Visio</b><span>ou présentiel</span></div>
+          <div><b>Gratuit</b><span>Sans engagement</span></div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <p class="eyebrow">Même si tu ne rejoins pas</p>
+        <h3>Tu repars avec :</h3>
+        <ul>
+          <li>Une vision claire de JIFU et de son fonctionnement.</li>
+          <li>Une idée précise de ce qu'est l'entrepreneuriat chez JIFU.</li>
+          <li>Les réponses à tes doutes, pour te faire ton propre avis.</li>
+          <li>Zéro pression. Tu décides à ton rythme.</li>
+        </ul>
+        <p class="muted">Tu veux en parler à ton conjoint ou à un proche ? Viens à deux.</p>
+        <a class="btn btn-primary" href="#reserver">Choisir mon créneau</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREUVES -->
+  <section style="background:var(--surface)">
+    <div class="wrap stack" style="gap:2.4rem">
+      <div class="stack narrow">
+        <p class="eyebrow">La phalange</p>
+        <h2>Ils avancent avec les Spartiates.</h2>
+      </div>
+      <div class="testis">
+        <figure class="testi" style="margin:0">
+          <div class="who"><div class="ph avatar">Photo</div><div><div class="name">[Prénom 1]</div><div class="role">[Rôle · ville]</div></div></div>
+          <blockquote>[Témoignage 1 à fournir : ce que JIFU et l'équipe Spartiates lui ont apporté.]</blockquote>
+        </figure>
+        <figure class="testi" style="margin:0">
+          <div class="who"><div class="ph avatar">Photo</div><div><div class="name">[Prénom 2]</div><div class="role">[Rôle · ville]</div></div></div>
+          <blockquote>[Témoignage 2 à fournir.]</blockquote>
+        </figure>
+        <figure class="testi" style="margin:0">
+          <div class="who"><div class="ph avatar">Photo</div><div><div class="name">[Prénom 3]</div><div class="role">[Rôle · ville]</div></div></div>
+          <blockquote>[Témoignage 3 à fournir.]</blockquote>
+        </figure>
+      </div>
+      <div class="gallery">
+        <div class="ph tall">Événement JIFU</div>
+        <div class="ph">Voyage</div>
+        <div class="ph">Séminaire</div>
+        <div class="ph">Portfolio UGC</div>
+        <div class="ph">Communauté</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap narrow stack" style="gap:2rem">
+      <div class="stack">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Ce que tu te demandes sûrement.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>C'est une arnaque ?</summary><p>C'est la première question que je me suis posée. JIFU est une entreprise qui vend des produits réels : formation trading, voyage, bien-être. Pendant l'appel, je te montre comment ça fonctionne, et tu te fais ton propre avis.</p></details>
+        <details><summary>Je n'y connais rien en trading.</summary><p>Moi non plus au départ. La formation part du niveau débutant, et tu as un accompagnement pour avancer étape par étape.</p></details>
+        <details><summary>Je n'ai pas le temps.</summary><p>J'ai démarré en étant étudiant. L'activité se construit à côté de ta vie actuelle. On voit ensemble combien de temps tu peux y mettre.</p></details>
+        <details><summary>Je dois en parler à mon conjoint.</summary><p>Bonne idée. Viens à deux sur l'appel : vous aurez les mêmes infos au même moment.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>On en parle en toute transparence pendant l'appel, avec les vrais chiffres. L'appel, lui, est gratuit et sans engagement.</p></details>
+        <details><summary>Les résultats sont garantis ?</summary><p>Non. Personne d'honnête ne peut te le garantir. Tes résultats dépendent de ton implication, de ta discipline et du temps que tu y mets.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reserver" style="padding-top:0">
+    <div class="wrap">
+      <div class="book">
+        <div>
+          <p class="eyebrow">Dernière étape</p>
+          <h2>Réserve ton appel.</h2>
+          <p class="muted">Choisis ton créneau ci-dessous. Je te poserai deux questions rapides (ton âge, ton objectif) pour préparer notre échange.</p>
+          <div class="reassure"><span>Gratuit</span><span>40 minutes</span><span>Sans engagement</span></div>
+        </div>
+        <div>
+          <iframe class="cal" title="Calendrier de réservation" loading="lazy" src="https://calendly.com/lorenzzoivan/appel-decouverte?hide_gdpr_banner=1&amp;background_color=16140f&amp;text_color=ece6d8&amp;primary_color=a8161c"></iframe>
+          <div class="cal-fallback">
+            <a class="btn btn-primary" href="https://calendly.com/lorenzzoivan/appel-decouverte" target="_blank" rel="noopener">Ouvrir le calendrier</a>
+            <p class="form-note">Le calendrier ne s'affiche pas ? Ouvre-le dans un nouvel onglet. Réservé aux 18 ans et plus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Ivan · Équipe Spartiates</strong> · Partenaire indépendant JIFU. Ce site n'est pas le site officiel de JIFU.</p>
+    <p>Aucun revenu n'est garanti. Les résultats dépendent de l'implication de chacun. Le trading comporte des risques de perte en capital. Les produits bien-être ne sont pas des médicaments.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var sel = '.hero .eyebrow, .hero h1, .hero .lead, .hero .cta-row, .hero .reassure, .portrait-frame, main section > .wrap > .stack > .eyebrow, main section > .wrap > .stack > h2, main section > .wrap > .stack > p, .split > div, .fear, .story dt, .story dd, .pillar, .shield, .value, .steps li, .facts, .takeaway, .testi, .gallery .ph, .faq details, .book > div, .meander';
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+  els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+  var vh = window.innerHeight;
+  els.forEach(function (el) {
+    el.classList.add('rv');
+    var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return els.indexOf(c) > -1; });
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 90 + 'ms');
+    var r = el.getBoundingClientRect();
+    if (r.top > vh) el.classList.add('below');
+    else if (r.bottom < 0) el.classList.add('above');
+  });
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (e.isIntersecting) { el.classList.remove('below', 'above'); }
+      else if (e.boundingClientRect.top < 0) { el.classList.add('above'); el.classList.remove('below'); }
+      else { el.classList.add('below'); el.classList.remove('above'); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+</script>
+</body>
+</html>
